@@ -21,6 +21,8 @@ export async function workerFetch(businessId: string, path: string, init: Reques
   return fetch(`${base}${path}`, {
     ...init,
     cache: "no-store",
+    // Sin tope, un worker colgado deja la request abierta hasta que la plataforma la corta con un 502 sin mensaje.
+    signal: init.signal ?? AbortSignal.timeout(25_000),
     headers: {
       ...(init.headers ?? {}),
       Authorization: `Bearer ${secret}`,
@@ -34,7 +36,16 @@ export async function workerFetch(businessId: string, path: string, init: Reques
 export async function proxyJson(businessId: string, path: string, init: RequestInit = {}): Promise<NextResponse> {
   try {
     const upstream = await workerFetch(businessId, path, init);
-    const data = await upstream.json().catch(() => ({}));
+    const data = (await upstream.json().catch(() => ({}))) as Record<string, unknown>;
+    if (!upstream.ok && typeof data.error !== "string") {
+      // El worker (o el proxy delante) respondió sin cuerpo JSON: 502/504 = caído o sin responder, 401 = secreto distinto.
+      console.error(`[whatsapp worker] ${path} respondió ${upstream.status} sin detalle.`);
+      const error =
+        upstream.status === 401
+          ? "El secreto del worker de WhatsApp no coincide (WHATSAPP_WORKER_SECRET)."
+          : `El servicio de WhatsApp no respondió bien (código ${upstream.status}). Revisá que el worker esté encendido.`;
+      return NextResponse.json({ error }, { status: 503 });
+    }
     return NextResponse.json(data, { status: upstream.status });
   } catch (error) {
     console.error("[whatsapp worker] No se pudo contactar al worker:", error);
