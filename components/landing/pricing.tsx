@@ -1,28 +1,31 @@
-import { listActivePlans } from "@/modules/billing/subscription";
-import { PricingCards } from "@/components/landing/pricing-cards";
+import { listLandingPlans } from "@/modules/billing/subscription";
+import { comboDiscountPct } from "@/modules/billing/combo";
+import { EcosystemPricing } from "@/components/landing/ecosystem-pricing";
 
-// Server component a propósito: lee los planes reales directo de Postgres
-// (listActivePlans() ya existe — ver modules/billing/subscription.ts, la
-// misma función que usa /api/plans para el negocio autenticado) sin
-// necesidad de una API pública nueva ni de un fetch client-side. Los montos
-// nunca se inventan acá — si todavía no hay planes cargados, PricingCards
-// lo muestra como "preparado", no con precios de relleno.
+// Server component a propósito: lee los planes reales de Postgres (misma tabla
+// que administra Superadmin) y los separa por producto: Elio, Nodo y packs.
+// Los montos nunca se inventan: sin planes cargados se muestra una invitación
+// a consultar. El descuento del combo es el configurado (COMBO_DISCOUNT_PCT).
 export async function LandingPricing() {
-  const plans = await listActivePlans();
+  let data: Awaited<ReturnType<typeof listLandingPlans>> = { elio: [], nodo: [], packs: [] };
+  try {
+    data = await listLandingPlans();
+  } catch (error) {
+    console.error("[landing] No se pudieron leer los planes:", error instanceof Error ? error.message : error);
+  }
+  const nodoUrl = process.env.NODO_URL?.replace(/\/$/, "") || null;
 
   return (
-    <section id="planes" className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <section id="planes" className="scroll-mt-16 bg-[#F5F7FA] px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            Planes que escalan con tu negocio
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0d8b7b]">Planes</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-[#101827] sm:text-[2.6rem] sm:leading-[1.1]">
+            Empezá con Elio. Sumá Nodo cuando lo necesites.
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            Elegí según cuánto necesitás que Elio trabaje por vos, no según cuántos turnos anotás.
-          </p>
+          <p className="mt-5 text-lg text-slate-600">Cada producto se contrata por separado. Elegí qué querés cubrir.</p>
         </div>
-
-        <PricingCards plans={plans} />
+        <EcosystemPricing {...data} nodoUrl={nodoUrl} comboDiscountPct={comboDiscountPct()} />
       </div>
     </section>
   );

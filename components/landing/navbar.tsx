@@ -17,37 +17,35 @@ import {
 
 const NAV_LINKS = [
   { href: "#producto", label: "Producto" },
-  { href: "#como-funciona", label: "Cómo funciona" },
-  { href: "#demo", label: "Demo" },
-  { href: "#planes", label: "Precios" },
+  { href: "#ecosistema", label: "Con Nodo" },
+  { href: "#planes", label: "Planes" },
 ];
 
 export function LandingNavbar() {
   const [open, setOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#101827]/90 text-white backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <Image src="/brand/elio-mark.svg" alt="Elio" width={32} height={32} className="size-8" priority />
           <span className="text-base">Elio</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
+        <nav className="hidden items-center gap-8 text-sm font-medium text-white/65 md:flex">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="transition-colors hover:text-foreground">
+            <a key={link.href} href={link.href} className="transition-colors hover:text-white">
               {link.label}
             </a>
           ))}
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <ThemeToggle />
-          <Button size="sm" variant="ghost" render={<Link href="/login" />} nativeButton={false}>
+          <Button size="sm" variant="ghost" className="text-white hover:bg-white/10 hover:text-white" render={<Link href="/login" />} nativeButton={false}>
             Ingresar
           </Button>
-          <Button size="sm" render={<Link href="/registro" />} nativeButton={false}>
-            Probar Elio gratis
+          <Button size="sm" className="bg-[#43D5BF] text-[#101827] hover:bg-[#5fe0cc]" render={<Link href="/registro" />} nativeButton={false}>
+            Empezar
           </Button>
         </div>
 
@@ -60,7 +58,7 @@ export function LandingNavbar() {
               aria-label="Abrir menú"
               onClick={() => setOpen(true)}
             >
-              <Menu className="size-5" />
+              <Menu className="size-5 text-white" />
             </Button>
             <SheetContent side="right" className="w-full sm:max-w-xs">
               <SheetHeader>

@@ -460,6 +460,62 @@ export async function listActivePlans(): Promise<PublicPlan[]> {
   return plans.map((p) => ({ ...planToSummary(p), description: p.description }));
 }
 
+// Planes para la landing pública, separados por producto. Salen de la misma
+// tabla Plan que usa Superadmin: nada se inventa acá. Un plan "nexo" es de Elio;
+// uno "crm" es de Nodo; uno con ambos es un pack (contratación conjunta). Los
+// combos (comboDiscountPct) no se listan: se crean al contratar. Los slugs
+// "test*" son para probar el cobro y no se publican.
+export interface LandingNodoPlan {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  users: number;
+  currency: string;
+  monthlyPrice: number | null;
+  yearlyPrice: number | null;
+  extraUserMonthlyPrice: number | null;
+  trialDays: number | null;
+}
+
+export interface LandingPlans {
+  elio: PublicPlan[];
+  nodo: LandingNodoPlan[];
+  packs: LandingNodoPlan[];
+}
+
+export async function listLandingPlans(): Promise<LandingPlans> {
+  const plans = await prisma.plan.findMany({
+    where: { active: true, slug: { not: BASE_PLAN_SLUG }, comboDiscountPct: null },
+    orderBy: [{ displayOrder: "asc" }, { monthlyPrice: "asc" }],
+    include: { prices: true },
+  });
+  const visible = plans.filter((p) => !p.slug.toLowerCase().startsWith("test"));
+  const hasCrm = (p: { products: string[] }) => p.products.includes("crm");
+  const hasNexo = (p: { products: string[] }) => p.products.includes("nexo");
+  const toNodo = (p: (typeof visible)[number]): LandingNodoPlan => {
+    const yearly = p.prices.find((x) => x.interval === "year" && x.active);
+    return {
+      id: p.id,
+      slug: p.slug,
+      name: p.name,
+      description: p.description,
+      users: p.crmMaxUsers ?? 0,
+      currency: p.currency,
+      monthlyPrice: p.monthlyPrice > 0 ? p.monthlyPrice : null,
+      yearlyPrice: yearly?.amount ?? null,
+      extraUserMonthlyPrice: p.extraUserMonthlyPrice ?? null,
+      trialDays: p.trialDays ?? null,
+    };
+  };
+  const crmOk = (p: (typeof visible)[number]) => Boolean(p.crmMaxUsers) && (p.monthlyPrice > 0 || p.prices.some((x) => x.interval === "year"));
+  return {
+    elio: visible.filter((p) => hasNexo(p) && !hasCrm(p)).map((p) => ({ ...planToSummary(p), description: p.description })),
+    nodo: visible.filter((p) => hasCrm(p) && !hasNexo(p) && crmOk(p)).map(toNodo),
+    packs: visible.filter((p) => hasCrm(p) && hasNexo(p) && crmOk(p)).map(toNodo),
+  };
+}
+
 // Único lector de un Plan por id fuera de Superadmin (create/updatePlan) —
 // usado por modules/billing/mercadopago/checkout.ts (Fase 3) para validar
 // active/mercadoPagoPlanId antes de contratar, sin que ese módulo toque

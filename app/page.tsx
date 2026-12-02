@@ -1,41 +1,24 @@
 import { LandingNavbar } from "@/components/landing/navbar";
-import {
-  ElioAgenda,
-  ElioExplain,
-  ElioHero,
-  ElioHowItWorks,
-  ElioKnowledge,
-  ElioLeads,
-  ElioNodo,
-  ElioUseCases,
-  ElioWebIntegration,
-  ElioWhatsapp,
-} from "@/components/landing/elio-sections";
+import { V2Agenda, V2Cta, V2Ecosystem, V2Hero, V2Knowledge, V2Leads, V2Web, V2Whatsapp } from "@/components/landing/elio-v2";
 import { LandingPricing } from "@/components/landing/pricing";
-import { LandingCta } from "@/components/landing/cta";
 import { LandingFooter } from "@/components/landing/footer";
 
-// Estructura Elio: hero → qué es → cómo funciona → WhatsApp → conocimiento →
-// leads → agenda → sitios web Kodexa → Nodo → casos de uso → planes → CTA.
-// Los componentes del landing anterior (pain-points, comparison, menu-showcase,
-// etc.) siguen en components/landing pero ya no se muestran.
+// Hero → WhatsApp → conocimiento → leads → agenda → web → ecosistema Elio + Nodo
+// → planes (Elio / Nodo / Elio + Nodo) → CTA. Alterna fondos claros y oscuros.
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
       <LandingNavbar />
       <main className="flex-1">
-        <ElioHero />
-        <ElioExplain />
-        <ElioHowItWorks />
-        <ElioWhatsapp />
-        <ElioKnowledge />
-        <ElioLeads />
-        <ElioAgenda />
-        <ElioWebIntegration />
-        <ElioNodo />
-        <ElioUseCases />
+        <V2Hero />
+        <V2Whatsapp />
+        <V2Knowledge />
+        <V2Leads />
+        <V2Agenda />
+        <V2Web />
+        <V2Ecosystem />
         <LandingPricing />
-        <LandingCta />
+        <V2Cta />
       </main>
       <LandingFooter />
     </div>
