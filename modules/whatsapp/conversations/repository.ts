@@ -25,8 +25,75 @@ function keyOf(businessId: string, id: string): string {
   return `${businessId}:${id}`;
 }
 
+// Persistencia (write-behind). Desactivada en tests (VITEST) y con
+// WHATSAPP_PERSIST=off. Las escrituras se agrupan unos ms por conversación;
+// los mensajes se guardan en orden por una cola. Un fallo de base nunca rompe
+// el flujo: la caché en memoria sigue siendo la fuente para el proceso vivo.
+const PERSIST_ENABLED = !process.env.VITEST && process.env.WHATSAPP_PERSIST !== "off";
+const FLUSH_DELAY_MS = 250;
+
 class ConversationRepository {
   private conversations = new Map<string, Conversation>();
+  private dirty = new Map<string, Conversation>();
+  private flushTimer: ReturnType<typeof setTimeout> | null = null;
+  private writeQueue: Promise<void> = Promise.resolve();
+  private hydrating = new Map<string, Promise<void>>();
+
+  // Carga desde Postgres las conversaciones del negocio (una sola vez por
+  // proceso). Llamar ANTES de procesar mensajes o listar: si no, una
+  // conversación ya guardada se recrearía vacía. No pisa lo que ya esté en
+  // memoria.
+  hydrate(businessId: string): Promise<void> {
+    if (!PERSIST_ENABLED) return Promise.resolve();
+    let p = this.hydrating.get(businessId);
+    if (!p) {
+      p = (async () => {
+        try {
+          const { loadBusinessConversations } = await import("./store");
+          for (const c of await loadBusinessConversations(businessId)) {
+            const key = keyOf(businessId, c.id);
+            if (!this.conversations.has(key)) this.conversations.set(key, c);
+          }
+        } catch (err) {
+          console.error("[whatsapp/repository] No se pudo hidratar:", err instanceof Error ? err.message : err);
+          this.hydrating.delete(businessId); // reintentar en el próximo uso
+        }
+      })();
+      this.hydrating.set(businessId, p);
+    }
+    return p;
+  }
+
+  private enqueue(task: () => Promise<void>) {
+    this.writeQueue = this.writeQueue.then(task, task);
+  }
+
+  private persistConversation(c: Conversation) {
+    if (!PERSIST_ENABLED) return;
+    this.dirty.set(keyOf(c.businessId, c.id), c);
+    if (this.flushTimer) return;
+    this.flushTimer = setTimeout(() => {
+      this.flushTimer = null;
+      const batch = [...this.dirty.values()];
+      this.dirty.clear();
+      this.enqueue(async () => {
+        const { saveConversation } = await import("./store");
+        for (const c of batch) await saveConversation(c);
+      });
+    }, FLUSH_DELAY_MS);
+  }
+
+  private persistMessage(businessId: string, conversationId: string, message: ConversationMessage) {
+    if (!PERSIST_ENABLED) return;
+    // La fila de conversación tiene que existir antes que el mensaje (FK):
+    // se encola el guardado de la conversación en el mismo orden.
+    const conv = this.conversations.get(keyOf(businessId, conversationId));
+    this.enqueue(async () => {
+      const store = await import("./store");
+      if (conv) await store.saveConversation(conv);
+      await store.saveMessage(businessId, conversationId, message);
+    });
+  }
 
   list(businessId: string): Conversation[] {
     return [...this.conversations.values()]
@@ -44,6 +111,7 @@ class ConversationRepository {
 
   private save(conversation: Conversation) {
     this.conversations.set(keyOf(conversation.businessId, conversation.id), conversation);
+    this.persistConversation(conversation);
     whatsappEvents.emit(conversation.businessId, { type: "conversation", payload: conversation });
     return conversation;
   }
@@ -164,6 +232,7 @@ class ConversationRepository {
       unreadCount: incrementUnread ? conversation.unreadCount + 1 : conversation.unreadCount,
     };
     this.save(updated);
+    this.persistMessage(businessId, conversationId, message);
     whatsappEvents.emit(businessId, { type: "message", payload: { conversationId, message } });
     return updated;
   }

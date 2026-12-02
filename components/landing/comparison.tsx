@@ -42,7 +42,7 @@ export function LandingComparison() {
           </h2>
           <p className="mt-4 text-muted-foreground">
             Una agenda solo guarda turnos. El cliente tiene que saber qué preguntar, la información
-            queda dispersa y la configuración es manual. Nexo entiende tu negocio y actúa sobre él.
+            queda dispersa y la configuración es manual. Elio entiende tu negocio y actúa sobre él.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export function LandingComparison() {
             </span>
             <span className="flex w-20 items-center justify-center gap-1 text-center text-sm font-semibold text-primary sm:w-28">
               <Sparkles className="size-3.5" />
-              Nexo
+              Elio
             </span>
           </div>
 

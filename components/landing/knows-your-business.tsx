@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Bot, Boxes, Globe, Images, MessageSquareText, QrCode, ScrollText, CalendarCheck2 } from "lucide-react";
 
 // Ecosistema completo — la sección muestra qué puede llegar a tener un negocio
-// con Nexo, y el tag aclara desde qué plan comercial (Esencial: agenda + web;
+// con Elio, y el tag aclara desde qué plan comercial (Esencial: agenda + web;
 // Profesional: + WhatsApp/IA). Los tags reflejan los gates reales de Plan
 // (publicWebEnabled, whatsappEnabled, galleryEnabled,
 // digitalMenuEnabled — ver modules/billing/subscription.ts), no una promesa
@@ -43,7 +43,7 @@ const MODULES = [
   {
     icon: ScrollText,
     title: "Carta digital",
-    description: "Subí tu carta en PDF y Nexo genera una página lista para compartir.",
+    description: "Subí tu carta en PDF y Elio genera una página lista para compartir.",
     tag: "Desde Profesional",
   },
   {
@@ -55,7 +55,7 @@ const MODULES = [
   {
     icon: Boxes,
     title: "Recursos y conocimiento",
-    description: "Centralizá documentos e información para que Nexo pueda utilizarlos.",
+    description: "Centralizá documentos e información para que Elio pueda utilizarlos.",
     tag: "Desde Profesional",
   },
 ];

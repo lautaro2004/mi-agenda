@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { Mail, MessageSquareText, Phone, Send } from "lucide-react";
+import { Check, Mail, MessageSquare, MessageSquareText, Phone, Send, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { LeadQualificationCard } from "@/components/dashboard/lead-qualification-card";
+import Link from "next/link";
+import { useWhatsApp } from "@/lib/whatsapp-store";
 
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -48,6 +49,14 @@ export default function InquiriesPage() {
   const [selected, setSelected] = React.useState<Set<string>>(new Set());
   const [campaignFilter, setCampaignFilter] = React.useState<string>("all");
   const [sending, setSending] = React.useState(false);
+  const { state: whatsapp } = useWhatsApp();
+
+  // Enlace a la conversación: se une por el teléfono (solo dígitos).
+  const conversationByPhone = React.useMemo(() => {
+    const map = new Map<string, string>();
+    for (const c of whatsapp.conversations) map.set(c.contactPhone.replace(/\D/g, ""), c.id);
+    return map;
+  }, [whatsapp.conversations]);
 
   const campaignOptions = React.useMemo(() => {
     const names = new Set<string>();
@@ -144,8 +153,8 @@ export default function InquiriesPage() {
   return (
     <div>
       <PageHeader
-        title="Consultas"
-        description="Consultas del formulario de tu sitio web e interesados que registró tu asistente por WhatsApp."
+        title="Leads"
+        description="Oportunidades que identificó Elio: consultas de tu sitio web e interesados de WhatsApp, con la necesidad detectada y su calificación."
       />
 
       {inquiries === null && !loadError && (
@@ -160,7 +169,7 @@ export default function InquiriesPage() {
       {inquiries?.length === 0 && (
         <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border p-10 text-center">
           <MessageSquareText className="size-8 text-muted-foreground" />
-          <p className="text-sm text-muted-foreground">Todavía no recibiste consultas.</p>
+          <p className="text-sm text-muted-foreground">Todavía no hay leads. Cuando Elio identifique un interesado, aparece acá.</p>
         </div>
       )}
 
@@ -216,6 +225,11 @@ export default function InquiriesPage() {
                     <Badge variant={STATUS_BADGE[inquiry.status]}>{STATUS_LABEL[inquiry.status]}</Badge>
                     <Badge variant="outline">{inquiry.channel === "whatsapp" ? "WhatsApp · asistente" : "Sitio web"}</Badge>
                     {inquiry.campaignName && <Badge variant="secondary">Campaña: {inquiry.campaignName}</Badge>}
+                    {inquiry.qualificationStatus && (
+                      <Badge variant={QUALIFICATION_BADGE[inquiry.qualificationStatus]}>
+                        {QUALIFICATION_LABEL[inquiry.qualificationStatus]}
+                      </Badge>
+                    )}
                     {inquiry.nodoLeadId && <Badge variant="outline">En Nodo CRM</Badge>}
                     {!inquiry.nodoLeadId && inquiry.nodoSyncError && (
                       <Badge variant="outline" title={inquiry.nodoSyncError}>
@@ -258,6 +272,46 @@ export default function InquiriesPage() {
                   {inquiry.summary}
                 </p>
               )}
+
+              {inquiry.qualificationReason && (
+                <p className="mt-2 text-xs text-muted-foreground">Motivo de la calificación: {inquiry.qualificationReason}</p>
+              )}
+
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
+                {(() => {
+                  const convId = conversationByPhone.get(inquiry.customerWhatsapp.replace(/\D/g, ""));
+                  return convId ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      render={<Link href={`/dashboard/whatsapp/conversaciones/${encodeURIComponent(convId)}`} />}
+                      nativeButton={false}
+                    >
+                      <MessageSquare className="size-4" data-icon="inline-start" />
+                      Ver conversación
+                    </Button>
+                  ) : null;
+                })()}
+                {inquiry.qualificationStatus !== "qualified" && (
+                  <Button size="sm" variant="ghost" onClick={() => changeQualification(inquiry.id, "qualified")}>
+                    <Check className="size-4" data-icon="inline-start" />
+                    Marcar calificado
+                  </Button>
+                )}
+                {inquiry.qualificationStatus !== "discarded" && (
+                  <Button size="sm" variant="ghost" onClick={() => changeQualification(inquiry.id, "discarded")}>
+                    <X className="size-4" data-icon="inline-start" />
+                    Descartar
+                  </Button>
+                )}
+                <span className="ml-auto text-xs text-muted-foreground">
+                  {inquiry.nodoLeadId
+                    ? `Enviado a Nodo${inquiry.nodoSyncedAt ? ` · ${formatRelativeTime(inquiry.nodoSyncedAt)}` : ""}`
+                    : inquiry.nodoSyncError
+                      ? "Nodo: falló el envío"
+                      : "Nodo: pendiente de envío"}
+                </span>
+              </div>
 
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">

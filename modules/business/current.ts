@@ -24,9 +24,9 @@ export interface CurrentMembership {
   role: BusinessRole;
 }
 
-// Membresía del usuario de la sesión CON acceso a Nexo (products incluye
+// Membresía del usuario de la sesión CON acceso a Elio (products incluye
 // "nexo"). Un empleado al que el dueño solo le dio acceso a Nodo no
-// resuelve ningún negocio acá: para Nexo es como si no tuviera negocio.
+// resuelve ningún negocio acá: para Elio es como si no tuviera negocio.
 export async function getCurrentMembership(): Promise<CurrentMembership | null> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
@@ -40,10 +40,10 @@ export async function getCurrentMembership(): Promise<CurrentMembership | null> 
   return { userId: session.user.id, businessId: membership.businessId, role: normalizeRole(membership.role) };
 }
 
-// Único punto de entrada de las rutas de Nexo para saber "qué negocio".
+// Único punto de entrada de las rutas de Elio para saber "qué negocio".
 // `minRole` restringe acciones: devuelve null (→ la ruta responde 401 como
 // hoy) si el rol del usuario no alcanza. Sin `minRole`, cualquier miembro
-// con acceso a Nexo — el comportamiento previo para los dueños no cambia.
+// con acceso a Elio — el comportamiento previo para los dueños no cambia.
 export async function getCurrentBusinessId(options: { minRole?: BusinessRole } = {}): Promise<string | null> {
   const membership = await getCurrentMembership();
   if (!membership) return null;

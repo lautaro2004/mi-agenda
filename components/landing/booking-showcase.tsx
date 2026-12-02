@@ -30,7 +30,7 @@ export function LandingBookingShowcase() {
             desde tu sitio web.
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Nexo consulta la disponibilidad real de tu negocio y confirma el turno en la misma
+            Elio consulta la disponibilidad real de tu negocio y confirma el turno en la misma
             conversación, directamente en tu sitio público.
           </p>
         </div>
@@ -73,7 +73,7 @@ export function LandingBookingShowcase() {
         </div>
 
         <p className="mx-auto mt-10 max-w-md text-center text-sm text-muted-foreground">
-          Y si tu negocio no necesita reservas, simplemente podés usar Nexo para consultas,
+          Y si tu negocio no necesita reservas, simplemente podés usar Elio para consultas,
           información y atención al cliente.
         </p>
       </div>

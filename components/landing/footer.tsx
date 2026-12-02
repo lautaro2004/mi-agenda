@@ -7,8 +7,8 @@ export function LandingFooter() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-muted-foreground sm:flex-row">
         <div className="flex flex-col items-center gap-1 sm:items-start">
           <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
-            <Image src="/logo-nexo-mark.png" alt="Nexo" width={28} height={28} className="size-7" />
-            Nexo
+            <Image src="/brand/elio-mark.svg" alt="Elio" width={28} height={28} className="size-7" />
+            Elio
           </Link>
           <p className="text-xs text-muted-foreground">Un producto de Kodexa</p>
         </div>
@@ -17,7 +17,7 @@ export function LandingFooter() {
             <Link href="/terminos" className="hover:text-foreground hover:underline">Términos</Link>
             <Link href="/privacidad" className="hover:text-foreground hover:underline">Privacidad</Link>
           </div>
-          <p>© {new Date().getFullYear()} Nexo. Todos los derechos reservados.</p>
+          <p>© {new Date().getFullYear()} Elio. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

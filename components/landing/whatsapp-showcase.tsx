@@ -34,7 +34,7 @@ export function LandingWhatsappShowcase() {
               Tu WhatsApp también puede atender
             </h2>
             <p className="mt-5 text-muted-foreground">
-              Mientras vos trabajás, Nexo responde las consultas de tus clientes por WhatsApp con la
+              Mientras vos trabajás, Elio responde las consultas de tus clientes por WhatsApp con la
               información real de tu negocio — y si hace falta, confirma la reserva ahí mismo.
             </p>
 
@@ -99,7 +99,7 @@ export function LandingWhatsappShowcase() {
             </div>
 
             <div className="border-t border-border bg-muted/20 px-5 py-3 text-center text-xs font-medium text-muted-foreground sm:px-6">
-              Respondido automáticamente por Nexo
+              Respondido automáticamente por Elio
             </div>
           </motion.div>
         </div>

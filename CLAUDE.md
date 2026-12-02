@@ -1,6 +1,8 @@
 @AGENTS.md
 
-# Nexo (anteriormente "Mi Agenda")
+# Elio by Kodexa (antes Nexo, y antes "Mi Agenda")
+
+Marca: ver lib/brand.ts. Los identificadores técnicos (schema `nexo`, `Membership.products = "nexo"`, `NEXO_*`) se mantienen por compatibilidad con Nodo y los datos.
 
 ## Stack
 

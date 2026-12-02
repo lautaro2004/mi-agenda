@@ -39,8 +39,8 @@ const inFlight = new Set<string>();
 
 // Detección de leads de WhatsApp. Corre para TODO mensaje entrante de un
 // cliente, con la IA prendida o apagada (modo manual): detectar un lead no es
-// responder. Cada lead queda como Consulta (source "whatsapp") en Nexo; si el
-// negocio tiene Nodo, la sincronización del CRM la levanta desde ahí — Nexo
+// responder. Cada lead queda como Consulta (source "whatsapp") en Elio; si el
+// negocio tiene Nodo, la sincronización del CRM la levanta desde ahí — Elio
 // nunca escribe en crm.* (ver docs/architecture/crm-fase4-nexo-leads.md).
 //
 // Calificación (etapa 2): si el negocio la tiene activa, la consulta nace

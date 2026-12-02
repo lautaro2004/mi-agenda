@@ -49,6 +49,9 @@ export default function ConversationsPage() {
       return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
     });
 
+  const needAttention = filtered.filter((c) => attentionScore(c) > 0 && c.status !== "closed");
+  const rest = filtered.filter((c) => !needAttention.includes(c));
+
   const statusCounts = {
     all: state.conversations.length,
     open: state.conversations.filter((c) => c.status === "open").length,
@@ -61,7 +64,7 @@ export default function ConversationsPage() {
       <div>
         <PageHeader
           title="Conversaciones"
-          description="Encontrá rápidamente las conversaciones que necesitan tu atención."
+          description="Todo lo que Elio atiende por WhatsApp. Primero lo que necesita a una persona."
         />
         <div className="space-y-2">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -76,7 +79,7 @@ export default function ConversationsPage() {
     <div>
       <PageHeader
         title="Conversaciones"
-        description="Encontrá rápidamente las conversaciones que necesitan tu atención."
+        description="Todo lo que Elio atiende por WhatsApp. Primero lo que necesita a una persona."
       />
 
       {state.connection.status !== "connected" && (
@@ -128,14 +131,40 @@ export default function ConversationsPage() {
         </div>
 
         {filtered.length > 0 ? (
-          <div className="space-y-2">
-            {filtered.map((conversation) => (
-              <ConversationListItem key={conversation.id} conversation={conversation} />
-            ))}
+          <div className="space-y-6">
+            {needAttention.length > 0 && (
+              <section>
+                <h2 className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Necesitan atención
+                  <span className="rounded-full bg-destructive/10 px-1.5 py-0.5 text-[11px] font-semibold text-destructive">
+                    {needAttention.length}
+                  </span>
+                </h2>
+                <div className="space-y-2">
+                  {needAttention.map((conversation) => (
+                    <ConversationListItem key={conversation.id} conversation={conversation} />
+                  ))}
+                </div>
+              </section>
+            )}
+            {rest.length > 0 && (
+              <section>
+                {needAttention.length > 0 && (
+                  <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Resto</h2>
+                )}
+                <div className="space-y-2">
+                  {rest.map((conversation) => (
+                    <ConversationListItem key={conversation.id} conversation={conversation} />
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         ) : (
           <div className="rounded-xl border border-dashed border-border px-6 py-12 text-center text-sm text-muted-foreground">
-            No encontramos conversaciones con esos filtros.
+            {state.conversations.length === 0
+              ? "Todavía no hay conversaciones. Cuando un cliente escriba a tu WhatsApp, Elio lo atiende y aparece acá."
+              : "No encontramos conversaciones con esos filtros."}
           </div>
         )}
       </div>

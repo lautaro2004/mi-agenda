@@ -23,7 +23,7 @@ export type SendResult =
   | { ok: true; simulated: boolean; messageId?: string; provider?: "resend" | "gmail" }
   | { ok: false; error: string };
 
-const DEFAULT_FROM = "Nexo <contacto@kodexa.ar>";
+const DEFAULT_FROM = "Elio <contacto@kodexa.ar>";
 
 // "Nombre <a@b.c>" o "a@b.c" → { name, address }
 function parseFrom(raw: string): { name: string | null; address: string } {

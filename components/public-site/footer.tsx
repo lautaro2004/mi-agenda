@@ -65,7 +65,7 @@ export function PublicFooter({ business, slug, socials = [] }: { business: Busin
 
         <div className="mt-10 border-t border-border pt-6 text-center">
           <p className="text-xs text-muted-foreground/70">
-            Sitio creado con <Link href="/" className="hover:text-muted-foreground hover:underline">Nexo</Link>
+            Sitio creado con <Link href="/" className="hover:text-muted-foreground hover:underline">Elio</Link>
             {" · "}
             <Link href="/privacidad" className="hover:text-muted-foreground hover:underline">Privacidad</Link>
             {" · "}

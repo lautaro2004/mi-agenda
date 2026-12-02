@@ -5,7 +5,7 @@ import { ShieldCheck } from "lucide-react";
 
 // Sección 6 del pedido: breve, sin inventar testimonios/métricas/cantidad de
 // clientes. El Andén (mostrado en las secciones 1 y 4) es un negocio real
-// que ya usa Nexo para gestionar sus reservas — se lo nombra tal cual, sin
+// que ya usa Elio para gestionar sus reservas — se lo nombra tal cual, sin
 // sumarle una cifra de "clientes" ni un resultado que no se pueda demostrar.
 export function LandingAdsTrust() {
   return (
@@ -21,9 +21,9 @@ export function LandingAdsTrust() {
           <ShieldCheck className="size-5" />
         </span>
         <p className="text-lg font-medium text-foreground">
-          Nexo ya gestiona el día a día de negocios reales, como El Andén.
+          Elio ya gestiona el día a día de negocios reales, como El Andén.
         </p>
-        <p className="text-sm text-muted-foreground">Su sitio y sus reservas funcionan con Nexo, hoy.</p>
+        <p className="text-sm text-muted-foreground">Su sitio y sus reservas funcionan con Elio, hoy.</p>
       </motion.div>
     </section>
   );

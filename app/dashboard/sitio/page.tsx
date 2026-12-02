@@ -1,5 +1,6 @@
 "use client";
 
+import { FEATURES } from "@/lib/features";
 import * as React from "react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -81,7 +82,7 @@ function AppearanceSection() {
     <div className="rounded-2xl border border-border bg-card p-6">
       <h3 className="text-sm font-semibold text-foreground">Apariencia</h3>
       <p className="mt-1 text-xs text-muted-foreground">
-        Una personalización mínima para que el sitio se sienta tuyo — el resto del diseño lo define Nexo.
+        Una personalización mínima para que el sitio se sienta tuyo — el resto del diseño lo define Elio.
       </p>
 
       <div className="mt-6 space-y-6 border-t border-border pt-6">
@@ -171,7 +172,8 @@ const TEMPLATE_OPTION_LABEL: Record<"auto" | SiteTemplate, string> = {
 // Sección 13 de la tarea: punto de selección manual, con la auto-detección
 // (getBookingIntent, la misma que usa /s/[slug] para no duplicar lógica)
 // como opción por defecto — nunca se fuerza a elegir.
-function TemplateSection() {
+function TemplateSectionInner() {
+  // Selector de plantilla oculto en Elio: la modalidad pública es la de reservas (ver lib/features.ts).
   const { state: onboardingState, hydrated } = useOnboarding();
   const [business, setBusiness] = React.useState<Business | null>(null);
   const [loadError, setLoadError] = React.useState(false);
@@ -374,4 +376,8 @@ export default function SitioPage() {
       )}
     </div>
   );
+}
+
+function TemplateSection() {
+  return FEATURES.siteTemplatePicker ? <TemplateSectionInner /> : null;
 }

@@ -12,6 +12,7 @@ export async function GET() {
 
   if (isRemoteWhatsApp()) return proxyJson(businessId, "/conversations");
 
+  await conversationRepository.hydrate(businessId);
   const conversations = conversationRepository.list(businessId);
   return NextResponse.json({ conversations });
 }

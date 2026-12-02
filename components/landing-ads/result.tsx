@@ -43,7 +43,7 @@ export function LandingAdsResult({ business, services, schedule, slug }: Landing
             Tu propio espacio online
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Así se ve el sitio real de {business.name}, armado con Nexo — imaginá el tuyo funcionando
+            Así se ve el sitio real de {business.name}, armado con Elio — imaginá el tuyo funcionando
             de la misma forma.
           </p>
 

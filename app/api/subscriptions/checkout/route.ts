@@ -7,7 +7,7 @@ import { subscriptionCheckoutSchema } from "@/lib/schemas";
 import { createSubscriptionCheckout, type CheckoutErrorCode } from "@/modules/billing/mercadopago/checkout";
 
 // Códigos que indican que el problema es NUESTRO (config faltante, o un
-// pago ya autorizado por Mercado Pago que no pudimos reflejar en Nexo) —
+// pago ya autorizado por Mercado Pago que no pudimos reflejar en Elio) —
 // nunca algo que el usuario pueda resolver reintentando con otra tarjeta.
 // 502, no 400: el cliente hizo todo bien. Todo lo demás es 400 (el usuario
 // puede accionar: elegir otro plan, revisar la tarjeta).

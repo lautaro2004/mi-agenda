@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Política de privacidad" updatedAt="24 de septiembre de 2026">
       <p>
-        Nexo es un producto de Kodexa (&quot;nosotros&quot;). Esta política explica qué datos personales tratamos,
+        Elio es un producto de Kodexa (&quot;nosotros&quot;). Esta política explica qué datos personales tratamos,
         para qué y qué derechos tenés. Nos regimos por la Ley 25.326 de Protección de Datos Personales de la
         República Argentina.
       </p>
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <h2>1. Quién es responsable de qué</h2>
       <ul>
         <li>
-          <strong>Dueños de negocios (usuarios de Nexo):</strong> Kodexa es responsable de los datos de tu cuenta y de
+          <strong>Dueños de negocios (usuarios de Elio):</strong> Kodexa es responsable de los datos de tu cuenta y de
           tu negocio.
         </li>
         <li>
@@ -39,13 +39,13 @@ export default function PrivacyPage() {
       <ul>
         <li>Prestar el servicio: agenda, respuestas automáticas, reservas, notificaciones y cobros.</li>
         <li>Seguridad, prevención de fraude y abuso.</li>
-        <li>Responder consultas comerciales sobre Nexo.</li>
+        <li>Responder consultas comerciales sobre Elio.</li>
         <li>Cumplir obligaciones legales.</li>
       </ul>
 
       <h2>4. Uso de inteligencia artificial</h2>
       <p>
-        Nexo usa modelos de IA para responder mensajes de clientes en nombre del negocio. Los mensajes y el
+        Elio usa modelos de IA para responder mensajes de clientes en nombre del negocio. Los mensajes y el
         contexto necesario del negocio se envían a nuestro proveedor de IA (Google Gemini) para generar la
         respuesta. Al inicio de cada conversación de WhatsApp se informa que quien responde es un asistente virtual,
         y la persona puede pedir hablar con un humano en cualquier momento. La IA puede equivocarse: los negocios

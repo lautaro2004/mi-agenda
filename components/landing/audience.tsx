@@ -20,7 +20,7 @@ export function LandingAudience() {
         </h2>
         <p className="mt-4 text-muted-foreground">
           No importa el rubro — si atendés clientes y respondés las mismas consultas todos los días,
-          Nexo te sirve.
+          Elio te sirve.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">

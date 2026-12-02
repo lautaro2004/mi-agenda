@@ -14,13 +14,13 @@ const CONVERSATION = [
 ];
 
 const FLOW_STEPS = [
-  { icon: MessageCircle, label: "Conversás con Nexo" },
-  { icon: Brain, label: "Nexo entiende tu negocio" },
+  { icon: MessageCircle, label: "Conversás con Elio" },
+  { icon: Brain, label: "Elio entiende tu negocio" },
   { icon: Sparkles, label: "Tu negocio queda configurado" },
 ];
 
 // Sección 4 del rediseño: el diferencial más importante del producto. El
-// concepto visual pedido (usuario → conversación → conocimiento → Nexo
+// concepto visual pedido (usuario → conversación → conocimiento → Elio
 // configurado) se resuelve con FLOW_STEPS arriba del bloque de conversación.
 export function LandingTeachNotConfigure() {
   return (
@@ -34,7 +34,7 @@ export function LandingTeachNotConfigure() {
             Después empieza a ayudarte.
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Nexo se configura conversando con vos, no llenando formularios. Contale qué hacés y él
+            Elio se configura conversando con vos, no llenando formularios. Contale qué hacés y él
             transforma esa charla en la configuración real de tu negocio.
           </p>
         </div>
@@ -63,7 +63,7 @@ export function LandingTeachNotConfigure() {
 
         <div className="mt-14 grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-medium text-foreground">Durante la conversación, Nexo puede aprender:</p>
+            <p className="text-sm font-medium text-foreground">Durante la conversación, Elio puede aprender:</p>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
               {[
                 "Qué hace tu negocio",
@@ -98,7 +98,7 @@ export function LandingTeachNotConfigure() {
             className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-primary/5"
           >
             <div className="border-b border-border bg-muted/40 px-5 py-3">
-              <p className="text-xs font-medium text-muted-foreground">Configurando con Nexo</p>
+              <p className="text-xs font-medium text-muted-foreground">Configurando con Elio</p>
             </div>
             <div className="flex flex-col gap-3 p-5">
               {CONVERSATION.map((msg, i) => (

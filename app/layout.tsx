@@ -18,15 +18,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_TITLE = "Nexo — El asistente inteligente para tu negocio";
+const SITE_TITLE = "Elio by Kodexa — Asistente comercial inteligente para tu negocio";
 const SITE_DESCRIPTION =
-  "Nexo aprende cómo funciona tu negocio y te ayuda a atender clientes, responder consultas, gestionar reservas y centralizar tu información desde un solo lugar.";
+  "Elio es un asistente comercial inteligente que conoce tu negocio, atiende a tus clientes por WhatsApp, responde consultas, identifica oportunidades y ayuda a gestionar reuniones y reservas.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s — Nexo",
+    template: "%s — Elio",
   },
   description: SITE_DESCRIPTION,
   keywords: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_AR",
     url: SITE_URL,
-    siteName: "Nexo",
+    siteName: "Elio",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },

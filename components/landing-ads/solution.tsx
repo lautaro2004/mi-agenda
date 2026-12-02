@@ -22,7 +22,7 @@ export function LandingAdsSolution() {
           transition={{ duration: 0.5 }}
           className="text-center text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl"
         >
-          Con Nexo, organizás tu negocio.
+          Con Elio, organizás tu negocio.
         </motion.h2>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-3">

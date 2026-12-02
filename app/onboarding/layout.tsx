@@ -11,8 +11,8 @@ export default function OnboardingLayout({ children }: { children: React.ReactNo
       <header className="border-b border-border bg-background">
         <OnboardingHeaderContainer>
           <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-            <Image src="/logo-nexo-mark.png" alt="Nexo" width={32} height={32} className="size-8" priority />
-            <span>Nexo</span>
+            <Image src="/brand/elio-mark.svg" alt="Elio" width={32} height={32} className="size-8" priority />
+            <span>Elio</span>
           </Link>
           <ThemeToggle />
         </OnboardingHeaderContainer>

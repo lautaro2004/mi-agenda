@@ -23,7 +23,7 @@ export function LandingAdsFinalCta() {
           Empezá a llevar tu negocio online.
         </h2>
         <p className="mx-auto mt-4 max-w-md text-muted-foreground">
-          Creá tu cuenta y empezá a configurar tu negocio con Nexo.
+          Creá tu cuenta y empezá a configurar tu negocio con Elio.
         </p>
         <div className="mt-8 flex justify-center">
           <Button
@@ -33,7 +33,7 @@ export function LandingAdsFinalCta() {
             nativeButton={false}
             onClick={() => trackEvent("click_cta_final", { placement: "final_cta" })}
           >
-            Probá Nexo
+            Probá Elio
             <ArrowRight className="ml-1 size-4" data-icon="inline-end" />
           </Button>
         </div>

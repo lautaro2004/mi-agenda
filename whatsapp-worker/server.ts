@@ -58,6 +58,8 @@ const server = http.createServer(async (req, res) => {
 
     const businessId = String(req.headers["x-business-id"] ?? "").trim();
     if (!businessId) return json(res, 400, { error: "Falta x-business-id." });
+    // Recarga desde Postgres las conversaciones del negocio (una vez por proceso).
+    await conversationRepository.hydrate(businessId);
 
     if (route === "GET /status") {
       return json(res, 200, { connection: whatsappConnectionManager.getStatus(businessId) });

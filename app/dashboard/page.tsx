@@ -18,6 +18,7 @@ import {
   Store,
 } from "lucide-react";
 
+import { AttentionPanel } from "@/components/dashboard/attention-panel";
 import { AccountStatusCard } from "@/components/dashboard/account-status-card";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { Button } from "@/components/ui/button";
@@ -121,9 +122,11 @@ export default function DashboardPage() {
           Hola{firstName ? `, ${firstName}` : ""} 👋
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {isAdmin ? "Este es el resumen de la configuración de tu negocio." : `Lo de hoy en ${business.name || "el negocio"}.`}
+          {isAdmin ? "Lo que pasa en tu negocio y lo que necesita tu atención." : `Lo de hoy en ${business.name || "el negocio"}.`}
         </p>
       </div>
+
+      <AttentionPanel />
 
       {isAdmin && (
         <>

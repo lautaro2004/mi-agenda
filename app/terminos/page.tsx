@@ -9,13 +9,13 @@ export default function TermsPage() {
   return (
     <LegalPage title="Términos y condiciones" updatedAt="24 de septiembre de 2026">
       <p>
-        Estos términos regulan el uso de Nexo, un producto de Kodexa. Al crear una cuenta o usar el servicio los
+        Estos términos regulan el uso de Elio, un producto de Kodexa. Al crear una cuenta o usar el servicio los
         aceptás.
       </p>
 
       <h2>1. El servicio</h2>
       <p>
-        Nexo permite a un negocio gestionar turnos, publicar un sitio, recibir consultas y atender clientes por
+        Elio permite a un negocio gestionar turnos, publicar un sitio, recibir consultas y atender clientes por
         WhatsApp con un asistente de inteligencia artificial que aprende de la información que el propio negocio
         carga.
       </p>
@@ -35,11 +35,11 @@ export default function TermsPage() {
         </li>
         <li>
           Sos responsable de informar a tus clientes que interactúan con un asistente virtual y de cumplir las
-          políticas de WhatsApp/Meta. Nexo agrega un aviso automático al inicio de cada conversación.
+          políticas de WhatsApp/Meta. Elio agrega un aviso automático al inicio de cada conversación.
         </li>
         <li>
           La conexión de WhatsApp usa un mecanismo no oficial de la plataforma; su disponibilidad puede verse
-          afectada por decisiones de Meta ajenas a Nexo.
+          afectada por decisiones de Meta ajenas a Elio.
         </li>
       </ul>
 
@@ -57,12 +57,12 @@ export default function TermsPage() {
       <p>
         Algunos planes son pagos y se cobran de forma recurrente mediante Mercado Pago. Podés cancelar cuando
         quieras; la cancelación rige desde el fin del período ya pagado. Las señas o pagos que tus clientes te hagan
-        son una relación entre vos y ellos: Nexo no interviene en ese cobro.
+        son una relación entre vos y ellos: Elio no interviene en ese cobro.
       </p>
 
       <h2>6. Uso aceptable</h2>
       <p>
-        No podés usar Nexo para enviar spam, actividades ilegales, contenido engañoso, ni intentar acceder a datos
+        No podés usar Elio para enviar spam, actividades ilegales, contenido engañoso, ni intentar acceder a datos
         de otros negocios o vulnerar la seguridad del servicio.
       </p>
 

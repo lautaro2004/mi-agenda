@@ -29,8 +29,8 @@ export function LandingNavbar() {
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-          <Image src="/logo-nexo-mark.png" alt="Nexo" width={32} height={32} className="size-8" priority />
-          <span className="text-base">Nexo</span>
+          <Image src="/brand/elio-mark.svg" alt="Elio" width={32} height={32} className="size-8" priority />
+          <span className="text-base">Elio</span>
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
@@ -47,7 +47,7 @@ export function LandingNavbar() {
             Ingresar
           </Button>
           <Button size="sm" render={<Link href="/registro" />} nativeButton={false}>
-            Probar Nexo gratis
+            Probar Elio gratis
           </Button>
         </div>
 
@@ -86,7 +86,7 @@ export function LandingNavbar() {
                   Ingresar
                 </Button>
                 <Button render={<Link href="/registro" />} nativeButton={false}>
-                  Probar Nexo gratis
+                  Probar Elio gratis
                 </Button>
               </div>
             </SheetContent>

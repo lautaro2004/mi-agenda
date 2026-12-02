@@ -68,10 +68,10 @@ export function LandingSimulatorShowcase() {
       <div className="mx-auto max-w-4xl">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-            Probá cómo piensa Nexo
+            Probá cómo piensa Elio
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Elegí un tipo de negocio y mirá el tipo de conversación que Nexo puede sostener.
+            Elegí un tipo de negocio y mirá el tipo de conversación que Elio puede sostener.
           </p>
         </div>
 
@@ -96,7 +96,7 @@ export function LandingSimulatorShowcase() {
 
         <div className="mx-auto mt-8 max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-primary/5">
           <div className="flex items-center justify-between border-b border-border bg-muted/40 px-5 py-3">
-            <p className="text-xs font-medium text-muted-foreground">Nexo · {active.label}</p>
+            <p className="text-xs font-medium text-muted-foreground">Elio · {active.label}</p>
             <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary">
               Ejemplo
             </span>
@@ -126,7 +126,7 @@ export function LandingSimulatorShowcase() {
         </div>
 
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          Cada negocio entrena a su propio Nexo — las respuestas reales dependen de la información que
+          Cada negocio entrena a su propio Elio — las respuestas reales dependen de la información que
           vos le cuentes.
         </p>
       </div>

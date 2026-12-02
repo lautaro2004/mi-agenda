@@ -20,8 +20,8 @@ interface LandingAdsHeroProps {
 
 // Sección 1 del pedido: mensaje directo, sin nada que explicar de más — quien
 // llega acá viene de un Reel de 10 segundos, tiene que entender el valor en
-// el mismo vistazo. Los dos CTA (primario "Probá Nexo" → registro directo,
-// secundario "Quiero conocer Nexo" → el mismo LeadForm que ya usa la landing
+// el mismo vistazo. Los dos CTA (primario "Probá Elio" → registro directo,
+// secundario "Quiero conocer Elio" → el mismo LeadForm que ya usa la landing
 // principal, sección "objetivo 3: solicitudes de demo/contacto") están acá,
 // no repetidos en cada sección.
 export function LandingAdsHero({ business, services, slug }: LandingAdsHeroProps) {
@@ -73,7 +73,7 @@ export function LandingAdsHero({ business, services, slug }: LandingAdsHeroProps
             nativeButton={false}
             onClick={() => trackEvent("click_cta_hero", { placement: "hero_primary" })}
           >
-            Probá Nexo
+            Probá Elio
             <ArrowRight className="ml-1 size-4" data-icon="inline-end" />
           </Button>
 
@@ -86,7 +86,7 @@ export function LandingAdsHero({ business, services, slug }: LandingAdsHeroProps
                   className="h-12 px-7 text-base"
                   onClick={() => trackEvent("click_cta_hero", { placement: "hero_secondary" })}
                 >
-                  Quiero conocer Nexo
+                  Quiero conocer Elio
                 </Button>
               }
             />
@@ -126,7 +126,7 @@ export function LandingAdsHero({ business, services, slug }: LandingAdsHeroProps
       >
         <SitePreviewMockup business={business} services={services} slug={slug} variant="compact" />
         <p className="mt-3 text-center text-xs text-muted-foreground">
-          Sitio real de {business.name}, hecho con Nexo.
+          Sitio real de {business.name}, hecho con Elio.
         </p>
       </motion.div>
     </section>

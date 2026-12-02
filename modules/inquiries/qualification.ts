@@ -18,7 +18,7 @@ import { WHATSAPP_LEAD_WINDOW_DAYS } from "@/modules/inquiries/whatsapp-lead-con
 // base (docs/architecture/ai.md).
 //
 // Nodo sincroniza solo consultas sin calificar o "qualified": una "pending"
-// espera, una "discarded" queda solo en Consultas de Nexo (por si la IA se
+// espera, una "discarded" queda solo en Consultas de Elio (por si la IA se
 // equivocó, el dueño la puede marcar como calificada a mano).
 
 export const QUIET_MS = 30_000;
@@ -163,7 +163,7 @@ export async function qualifyPendingInquiry(
     if (used >= MAX_ATTEMPTS_PER_INQUIRY) return "max_attempts";
     attempts.set(inquiry.id, used + 1);
 
-    // Mismo proveedor que el resto de Nexo (Claude, con Gemini de respaldo).
+    // Mismo proveedor que el resto de Elio (Claude, con Gemini de respaldo).
     const provider = getAIProvider("lead_qualification");
     if (!provider) return "ai_error";
 

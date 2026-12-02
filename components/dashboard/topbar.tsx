@@ -44,7 +44,7 @@ export function DashboardTopbar() {
   }
 
   const allItems = DASHBOARD_NAV.flatMap((item): { href: string; label: string; icon: LucideIcon }[] =>
-    "children" in item ? [item, ...item.children] : [item]
+    item.children ? [item, ...item.children] : [item]
   );
   const current = allItems
     .filter((item) =>
@@ -68,7 +68,7 @@ export function DashboardTopbar() {
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-border bg-background/80 px-4 backdrop-blur-md sm:px-6 lg:px-8">
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="left" className="w-72 p-4 lg:hidden">
+        <SheetContent side="left" className="w-72 border-sidebar-border bg-sidebar p-0 lg:hidden">
           <SheetTitle className="sr-only">Navegación</SheetTitle>
           <SidebarNav onNavigate={() => setOpen(false)} />
         </SheetContent>

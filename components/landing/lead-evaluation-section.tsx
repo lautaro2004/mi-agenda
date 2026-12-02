@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { LeadForm } from "@/components/landing/lead-form";
 
-// Sección 1 del pedido: "¿Todavía no sabés si Nexo es para vos?" — a
+// Sección 1 del pedido: "¿Todavía no sabés si Elio es para vos?" — a
 // propósito después de LandingPricing en app/page.tsx (quien todavía duda
 // después de ver precios es exactamente a quién le habla esto). El
 // formulario vive en un Dialog (mismo primitive que el resto de la app,
@@ -35,10 +35,10 @@ export function LandingLeadEvaluationSection() {
           <ClipboardCheck className="size-6" />
         </span>
         <h2 className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">
-          ¿Todavía no sabés si Nexo es para vos?
+          ¿Todavía no sabés si Elio es para vos?
         </h2>
         <p className="max-w-xl text-muted-foreground">
-          Contanos un poco sobre tu negocio y qué querés mejorar. Te mostramos cómo podrías usar Nexo y qué plan
+          Contanos un poco sobre tu negocio y qué querés mejorar. Te mostramos cómo podrías usar Elio y qué plan
           tiene más sentido para vos.
         </p>
 

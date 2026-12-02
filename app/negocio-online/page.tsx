@@ -83,7 +83,7 @@ async function loadShowcaseBusiness() {
 
 const PAGE_TITLE = "Tu negocio, online y funcionando";
 const PAGE_DESCRIPTION =
-  "Creá tu propio sitio, mostrale tus servicios a tus clientes y gestioná todo desde un solo lugar con Nexo.";
+  "Creá tu propio sitio, mostrale tus servicios a tus clientes y gestioná todo desde un solo lugar con Elio.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const showcase = await loadShowcaseBusiness();

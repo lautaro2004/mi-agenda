@@ -33,13 +33,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
     redirect("/superadmin");
   }
 
-  // Empleado invitado desde Nodo SIN acceso a Nexo: no se le muestra el
+  // Empleado invitado desde Nodo SIN acceso a Elio: no se le muestra el
   // dashboard (las rutas de API ya no le resuelven negocio, ver
   // modules/business/current.ts). Nada cambia para dueños: su Membership
   // tiene products = ['nexo','crm'] por default.
   const nexoMembership = memberships.find((m) => m.products.includes("nexo"));
   if (memberships.length > 0 && !nexoMembership) {
-    return <NoNexoAccess businessName={memberships[0].business.name} />;
+    return <NoElioAccess businessName={memberships[0].business.name} />;
   }
   const role = normalizeRole(nexoMembership?.role ?? "owner");
   // Avisos de pago solo para quien puede regularizar (dueño/admin). Un error
@@ -52,7 +52,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <BusinessRoleProvider role={role}>
     <div className="flex h-screen flex-1 overflow-hidden">
-      <aside className="hidden w-64 shrink-0 overflow-y-auto border-r border-border bg-card px-3 lg:flex">
+      <aside className="hidden w-64 shrink-0 overflow-y-auto border-r border-sidebar-border bg-sidebar lg:flex">
         <SidebarNav />
       </aside>
 
@@ -69,13 +69,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
   );
 }
 
-function NoNexoAccess({ businessName }: { businessName: string }) {
+function NoElioAccess({ businessName }: { businessName: string }) {
   return (
     <main className="flex min-h-screen flex-1 items-center justify-center px-4">
       <div className="max-w-md rounded-2xl border border-border bg-card p-8 text-center">
-        <h1 className="text-lg font-semibold">No tenés acceso a Nexo</h1>
+        <h1 className="text-lg font-semibold">No tenés acceso a Elio</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Tu usuario es parte de <strong>{businessName}</strong>, pero el dueño no te habilitó Nexo. Pedile que te dé acceso desde
+          Tu usuario es parte de <strong>{businessName}</strong>, pero el dueño no te habilitó Elio. Pedile que te dé acceso desde
           Nodo → Configuración → Equipo.
         </p>
       </div>

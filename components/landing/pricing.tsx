@@ -18,7 +18,7 @@ export async function LandingPricing() {
             Planes que escalan con tu negocio
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Elegí según cuánto necesitás que Nexo trabaje por vos, no según cuántos turnos anotás.
+            Elegí según cuánto necesitás que Elio trabaje por vos, no según cuántos turnos anotás.
           </p>
         </div>
 

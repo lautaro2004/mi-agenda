@@ -85,7 +85,7 @@ export function DepositSettingsCard({ business, onSaved }: DepositSettingsCardPr
         <div>
           <h3 className="text-base font-semibold text-foreground">Pagos y señas</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Si activás esto, Nexo va a pedir una seña antes de confirmar cada turno y va a esperar el
+            Si activás esto, Elio va a pedir una seña antes de confirmar cada turno y va a esperar el
             comprobante por WhatsApp.
           </p>
         </div>

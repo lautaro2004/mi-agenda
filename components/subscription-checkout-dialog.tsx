@@ -64,7 +64,7 @@ interface CheckoutErrorBody {
 // Códigos que indican que MERCADO PAGO rechazó o no confirmó el pago (el
 // usuario puede accionar: revisar la tarjeta, probar otra). Todo lo demás
 // que puede devolver el endpoint es un problema de configuración/estado de
-// Nexo — el usuario no puede resolverlo reintentando con otra tarjeta. Ver
+// Elio — el usuario no puede resolverlo reintentando con otra tarjeta. Ver
 // CheckoutErrorCode en modules/billing/mercadopago/checkout.ts, la fuente
 // de verdad de estos códigos.
 const MERCADOPAGO_ERROR_CODES = new Set(["MERCADOPAGO_CHECKOUT_ERROR", "MERCADOPAGO_UNEXPECTED_STATUS"]);
@@ -296,7 +296,7 @@ function SuccessPanel({ planName }: { planName: string }) {
 
 // Mensaje persistente dentro del modal (no un toast, que es fácil de perder)
 // — diferencia "Mercado Pago rechazó el pago" (el usuario puede accionar)
-// de un problema de Nexo, y muestra el código técnico de forma discreta
+// de un problema de Elio, y muestra el código técnico de forma discreta
 // solo en sandbox, nunca información sensible (son códigos públicos
 // documentados por Mercado Pago, ver modules/billing/mercadopago/errors.ts).
 function CheckoutErrorNotice({ error }: { error: CheckoutErrorBody }) {

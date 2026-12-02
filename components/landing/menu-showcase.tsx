@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { FileText, QrCode, Smartphone } from "lucide-react";
 
-const STEPS = ["Subís tu carta en PDF", "Nexo genera una página lista para compartir", "Imprimís el QR en tus mesas"];
+const STEPS = ["Subís tu carta en PDF", "Elio genera una página lista para compartir", "Imprimís el QR en tus mesas"];
 
 // Sección 8 del pedido: "funcionalidad avanzada", Profesional en adelante.
 // Mismo patrón visual que product-preview.tsx (mockup de navegador a la
@@ -52,7 +52,7 @@ export function LandingMenuShowcase() {
               Tu carta siempre disponible
             </h2>
             <p className="mt-5 text-muted-foreground">
-              Cargá tu carta en PDF y Nexo arma una página de carta optimizada para tu sitio, más un QR
+              Cargá tu carta en PDF y Elio arma una página de carta optimizada para tu sitio, más un QR
               que siempre apunta a la última versión — imprimilo una sola vez, aunque cambies precios o
               productos.
             </p>

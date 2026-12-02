@@ -153,23 +153,23 @@ export function dailySummaryEmail(data: {
 // ── Emails de cuenta (propios de la plataforma, salen por sendPlatformEmail) ──
 
 export function verificationEmail(data: { name: string; url: string }): RenderedEmail {
-  const intro = `Hola ${data.name}, confirmá tu email para terminar de activar tu cuenta de Nexo.`;
+  const intro = `Hola ${data.name}, confirmá tu email para terminar de activar tu cuenta de Elio.`;
   return {
-    subject: "Confirmá tu email — Nexo",
+    subject: "Confirmá tu email — Elio",
     html: renderEmailLayout({
       preheader: "Confirmá tu email para activar tu cuenta",
       heading: "Confirmá tu email",
       bodyHtml: paragraph(intro) + renderButton(data.url, "Confirmar mi email") + renderFallbackLink(data.url),
-      footerNote: "Si no creaste una cuenta en Nexo, podés ignorar este mensaje.",
+      footerNote: "Si no creaste una cuenta en Elio, podés ignorar este mensaje.",
     }),
-    text: `${intro}\n\nConfirmar mi email: ${data.url}\n\nSi no creaste una cuenta en Nexo, ignorá este mensaje.`,
+    text: `${intro}\n\nConfirmar mi email: ${data.url}\n\nSi no creaste una cuenta en Elio, ignorá este mensaje.`,
   };
 }
 
 export function passwordResetEmail(data: { name: string; url: string; expiresInMinutes: number }): RenderedEmail {
-  const intro = `Hola ${data.name}, recibimos un pedido para restablecer la contraseña de tu cuenta de Nexo. El enlace es de un solo uso y vence en ${data.expiresInMinutes} minutos.`;
+  const intro = `Hola ${data.name}, recibimos un pedido para restablecer la contraseña de tu cuenta de Elio. El enlace es de un solo uso y vence en ${data.expiresInMinutes} minutos.`;
   return {
-    subject: "Restablecé tu contraseña — Nexo",
+    subject: "Restablecé tu contraseña — Elio",
     html: renderEmailLayout({
       preheader: "Enlace para restablecer tu contraseña",
       heading: "Restablecé tu contraseña",

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { BarChart3, CalendarCheck2, CalendarClock, ListChecks, MessageSquare, Store } from "lucide-react";
 
-// Sección 5 del pedido: la interfaz real del dashboard de Nexo. A
+// Sección 5 del pedido: la interfaz real del dashboard de Elio. A
 // diferencia de las secciones 1/4 (que usan datos reales de El Andén, un
 // negocio público), acá se arma un mockup con contenido ilustrativo — el
 // dashboard real requiere sesión y muestra datos operativos privados del

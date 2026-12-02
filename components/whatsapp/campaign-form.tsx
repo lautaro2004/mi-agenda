@@ -348,11 +348,11 @@ export function CampaignForm({ initial }: { initial?: CampaignConfig }) {
 
         {step === 5 && (
           <>
-            <p className="text-sm text-muted-foreground">Cada persona queda guardada como interesado en Nexo (sección Consultas) con la campaña de origen. Si ya existe, se actualiza: no se duplica.</p>
+            <p className="text-sm text-muted-foreground">Cada persona queda guardada como interesado en Elio (sección Consultas) con la campaña de origen. Si ya existe, se actualiza: no se duplica.</p>
             <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
               <div>
                 <p className="text-sm font-medium">Enviar a Nodo</p>
-                <p className="text-xs text-muted-foreground">Solo si el negocio tiene Nodo conectado. Si falla, el interesado queda igual en Nexo.</p>
+                <p className="text-xs text-muted-foreground">Solo si el negocio tiene Nodo conectado. Si falla, el interesado queda igual en Elio.</p>
               </div>
               <Switch checked={form.syncNodo} onCheckedChange={(v) => set("syncNodo", v)} aria-label="Enviar a Nodo" />
             </div>

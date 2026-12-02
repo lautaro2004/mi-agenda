@@ -8,7 +8,7 @@ import type { Business, BusinessSchedule, Service } from "@/lib/types";
 // cliente (hero.tsx/result.tsx) que lo envuelven en motion.div para la
 // animación de entrada.
 //
-// Datos 100% reales de El Andén (negocio real ya usando Nexo, ver
+// Datos 100% reales de El Andén (negocio real ya usando Elio, ver
 // modules/business/service.ts#getBusinessState) — nunca texto ni precios
 // inventados. "variant=compact" (hero, sección 1) solo muestra la imagen +
 // nombre; "variant=detailed" (resultado, sección 4) agrega servicios,

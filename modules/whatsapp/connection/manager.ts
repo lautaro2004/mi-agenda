@@ -109,6 +109,9 @@ class WhatsAppConnectionManager {
   }
 
   async connect(businessId: string): Promise<void> {
+    // Las conversaciones guardadas se cargan ANTES de recibir mensajes: si no,
+    // una conversación existente se recrearía vacía.
+    await conversationRepository.hydrate(businessId);
     const current = this.getConnection(businessId);
     if (current.status === "connected" || current.status === "connecting" || this.connecting.has(businessId)) {
       return;

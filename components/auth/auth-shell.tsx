@@ -26,8 +26,8 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
       <div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-16">
         <div className="mx-auto w-full max-w-sm">
           <Link href="/" className="mb-10 flex items-center gap-2 font-semibold tracking-tight">
-            <Image src="/logo-nexo-mark.png" alt="Nexo" width={32} height={32} className="size-8" priority />
-            <span>Nexo</span>
+            <Image src="/brand/elio-mark.svg" alt="Elio" width={32} height={32} className="size-8" priority />
+            <span>Elio</span>
           </Link>
           {children}
         </div>

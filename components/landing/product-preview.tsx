@@ -17,7 +17,7 @@ const HIGHLIGHTS = [
 
 // Sección 9: cada negocio tiene su propio sitio público (/s/[slug]), armado
 // automáticamente con su información real — nunca se usa la palabra
-// "builder": la propuesta es que Nexo arma la experiencia, no que el dueño
+// "builder": la propuesta es que Elio arma la experiencia, no que el dueño
 // diseña desde cero.
 export function LandingProductPreview() {
   return (
@@ -30,7 +30,7 @@ export function LandingProductPreview() {
               Tu negocio también tiene su propio espacio en la web
             </h2>
             <p className="mt-5 text-muted-foreground">
-              Sin diseñar desde cero. Nexo arma la experiencia por vos: logo, información del
+              Sin diseñar desde cero. Elio arma la experiencia por vos: logo, información del
               negocio, servicios, horarios, preguntas frecuentes y reservas cuando corresponda —
               todo en una página lista para compartir.
             </p>

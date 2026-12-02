@@ -138,6 +138,7 @@ model Business {
   googleConnections     GoogleConnection[]
   promoCodeRedemptions  PromoCodeRedemption[]
   convertedFromLeads    Lead[]
+  whatsappConversations WhatsappConversation[]
 
   // Entidad del ecosistema Kodexa, no exclusiva de Nexo — ver
   // docs/architecture/migracion-schemas-fase3.md, sección "Business como
@@ -1550,5 +1551,57 @@ model SupportTicket {
   @@index([status, createdAt])
   @@index([businessId])
   @@index([userId, createdAt])
+  @@schema("nexo")
+}
+
+// Conversaciones de WhatsApp persistidas (antes vivían solo en memoria del
+// proceso y se perdían en cada reinicio). El repositorio en memoria
+// (modules/whatsapp/conversations/repository.ts) sigue siendo la caché de
+// trabajo; esta tabla es su respaldo (write-behind + hidratación al conectar).
+// "jid" es el id de la conversación (JID de WhatsApp). Los campos de estado
+// de la IA (triage, sesión de reserva, borrador de propuesta, campaña) se
+// guardan como JSON: son de forma variable y nunca se consultan por columna.
+model WhatsappConversation {
+  businessId          String
+  jid                 String
+  contactName         String
+  contactPhone        String
+  labels              String[]  @default([])
+  status              String    @default("open")
+  manualMode          Boolean   @default(false)
+  unreadCount         Int       @default(0)
+  importedFromHistory Boolean   @default(false)
+  flowState           String    @default("IDLE")
+  lastTriage          Json?
+  bookingSession      Json?
+  proposalDraft       Json?
+  campaign            Json?
+  campaignLeadCaptured Boolean  @default(false)
+  lastMessageAt       DateTime  @default(now())
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  business Business            @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  messages WhatsappMessage[]
+
+  @@id([businessId, jid])
+  @@index([businessId, lastMessageAt])
+  @@schema("nexo")
+}
+
+model WhatsappMessage {
+  businessId      String
+  conversationJid String
+  messageId       String
+  // "customer" | "business" | "ai" — ver MessageSender en lib/types.ts.
+  sender          String
+  text            String
+  timestamp       DateTime
+  createdAt       DateTime @default(now())
+
+  conversation WhatsappConversation @relation(fields: [businessId, conversationJid], references: [businessId, jid], onDelete: Cascade)
+
+  @@id([businessId, conversationJid, messageId])
+  @@index([businessId, conversationJid, timestamp])
   @@schema("nexo")
 }

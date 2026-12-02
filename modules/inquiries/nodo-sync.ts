@@ -1,14 +1,14 @@
 import { prisma } from "@/lib/prisma";
 
 // Envío de un interesado (nexo.Inquiry) a Nodo CRM, cuando el negocio lo
-// tiene. Nexo NO escribe en el schema `crm`: le avisa a Nodo qué consulta
+// tiene. Elio NO escribe en el schema `crm`: le avisa a Nodo qué consulta
 // procesar y Nodo la lee de nexo.Inquiry y crea o actualiza el lead con su
 // propia lógica de deduplicación (email / teléfono). Ver en Nodo
 // app/api/internal/nexo-inquiry/route.ts.
 //
 // - Sin NODO_URL / NEXO_NODO_SYNC_SECRET configurados no se llama a nada: el
-//   interesado queda guardado igual en Nexo (y Nodo lo puede traer con
-//   "Sincronizar con Nexo").
+//   interesado queda guardado igual en Elio (y Nodo lo puede traer con
+//   "Sincronizar con Elio").
 // - Nunca lanza: el resultado queda en la propia fila (nodoLeadId,
 //   nodoSyncedAt, nodoSyncError) para diagnóstico.
 // - El secreto nunca se loguea.

@@ -17,8 +17,8 @@ export function LandingAdsNavbar() {
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-          <Image src="/logo-nexo-mark.png" alt="Nexo" width={32} height={32} className="size-8" priority />
-          <span className="text-base">Nexo</span>
+          <Image src="/brand/elio-mark.svg" alt="Elio" width={32} height={32} className="size-8" priority />
+          <span className="text-base">Elio</span>
         </Link>
 
         <div className="flex items-center gap-2">
@@ -29,7 +29,7 @@ export function LandingAdsNavbar() {
             nativeButton={false}
             onClick={() => trackEvent("click_cta_hero", { placement: "navbar" })}
           >
-            Probá Nexo
+            Probá Elio
             <ArrowRight className="ml-1 size-3.5" data-icon="inline-end" />
           </Button>
         </div>

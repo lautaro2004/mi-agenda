@@ -42,7 +42,7 @@ export default function WhatsAppConnectionPage() {
       <div>
         <PageHeader
           title="Conexión"
-          description="Vinculá el WhatsApp de tu negocio para que Nexo pueda responder a tus clientes."
+          description="Vinculá el WhatsApp de tu negocio para que Elio pueda responder a tus clientes."
         />
         <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:items-start">
           <Skeleton className="h-72 rounded-2xl" />
@@ -59,7 +59,7 @@ export default function WhatsAppConnectionPage() {
     <div>
       <PageHeader
         title="Conexión"
-        description="Vinculá el WhatsApp de tu negocio para que Nexo pueda responder a tus clientes."
+        description="Vinculá el WhatsApp de tu negocio para que Elio pueda responder a tus clientes."
       />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:items-start">
@@ -76,7 +76,7 @@ export default function WhatsAppConnectionPage() {
               </div>
               <h4 className="mt-4 text-base font-semibold text-foreground">Tu WhatsApp no está conectado</h4>
               <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-                Conectá el WhatsApp de tu negocio para que Nexo pueda recibir y responder mensajes
+                Conectá el WhatsApp de tu negocio para que Elio pueda recibir y responder mensajes
                 automáticamente.
               </p>
               {whatsappEnabled ? (
@@ -216,9 +216,9 @@ export default function WhatsAppConnectionPage() {
             <div className="flex items-start gap-2.5">
               <Info className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
               <div>
-                <h3 className="text-sm font-semibold text-foreground">Por ahora, responde mientras uses Nexo</h3>
+                <h3 className="text-sm font-semibold text-foreground">Por ahora, responde mientras uses Elio</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  El asistente responde por WhatsApp mientras tengas Nexo abierto. Si cerrás la plataforma, la conexión
+                  El asistente responde por WhatsApp mientras tengas Elio abierto. Si cerrás la plataforma, la conexión
                   puede cortarse y los mensajes que lleguen no se responden hasta que vuelvas a entrar. Estamos
                   trabajando para que atienda las 24 horas.
                 </p>

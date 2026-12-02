@@ -12,8 +12,8 @@ export function LegalPage({ title, updatedAt, children }: { title: string; updat
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <Link href="/" className="mb-8 flex items-center gap-2 font-semibold text-foreground">
-        <Image src="/logo-nexo-mark.png" alt="Nexo" width={28} height={28} className="size-7" />
-        Nexo
+        <Image src="/brand/elio-mark.svg" alt="Elio" width={28} height={28} className="size-7" />
+        Elio
       </Link>
       <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
       <p className="mt-2 text-sm text-muted-foreground">Última actualización: {updatedAt}</p>

@@ -1,4 +1,4 @@
-// Nexo opera en Argentina (moneda ARS) y no guarda zona horaria por negocio:
+// Elio opera en Argentina (moneda ARS) y no guarda zona horaria por negocio:
 // fecha y hora de los turnos son strings locales "YYYY-MM-DD"/"HH:MM".
 // Argentina no usa horario de verano, así que el offset es fijo (UTC-3).
 export const BUSINESS_TIME_ZONE = "America/Argentina/Buenos_Aires";

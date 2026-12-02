@@ -36,7 +36,7 @@ export async function GET() {
           provider: sub.provider,
           // Plan CONTRATADO (lo que el negocio pagó / tiene asignado).
           plan: sub.plan,
-          // Plan con el que Nexo funciona HOY: el contratado, o el gratuito si
+          // Plan con el que Elio funciona HOY: el contratado, o el gratuito si
           // venció la gracia/prueba/período. Las pantallas gatean con esto.
           effectivePlan: sub.nexoPlan,
           degraded: sub.nexoOnBaseTier && sub.plan.id !== sub.nexoPlan.id,

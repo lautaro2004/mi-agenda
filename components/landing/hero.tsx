@@ -20,8 +20,8 @@ const DETECTED = [
   { label: "Recurso", value: "Cancha 2" },
 ];
 
-// Visual principal del hero: una conversación real con Nexo, no una agenda.
-// El objetivo es que se entienda de un vistazo que Nexo entiende el negocio
+// Visual principal del hero: una conversación real con Elio, no una agenda.
+// El objetivo es que se entienda de un vistazo que Elio entiende el negocio
 // y puede actuar (detectar servicio/horario/recurso y confirmar la
 // reserva), no que es un calendario con turnos cargados.
 export function LandingHero() {
@@ -74,7 +74,7 @@ export function LandingHero() {
           className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
         >
           <Button size="lg" className="h-11 px-6 text-base" render={<Link href="/registro" />} nativeButton={false}>
-            Probar Nexo gratis
+            Probar Elio gratis
             <ArrowRight className="ml-1 size-4" data-icon="inline-end" />
           </Button>
           <a
@@ -95,7 +95,7 @@ export function LandingHero() {
         </motion.p>
       </div>
 
-      {/* Visual: Nexo como asistente — conversación real, no una agenda */}
+      {/* Visual: Elio como asistente — conversación real, no una agenda */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
@@ -109,7 +109,7 @@ export function LandingHero() {
             <span className="size-3 rounded-full bg-emerald-400/70" />
             <span className="ml-3 flex items-center gap-1.5 text-xs text-muted-foreground">
               <MessageCircle className="size-3.5" />
-              Conversación con Nexo
+              Conversación con Elio
             </span>
           </div>
 

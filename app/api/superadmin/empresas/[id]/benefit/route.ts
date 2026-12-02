@@ -34,7 +34,7 @@ export async function POST(request: Request, { params }: RouteParams) {
     return NextResponse.json({ error: "La fecha de vencimiento debe ser futura." }, { status: 400 });
   }
 
-  // Nexo y/o Nodo: si corresponden ambos, se usa el combo (los dos productos
+  // Elio y/o Nodo: si corresponden ambos, se usa el combo (los dos productos
   // quedan activos); lo que no se elige se mantiene.
   const selection = await resolvePlanSelection({ businessId, nexoPlanId: parsed.data.planId, crmPlanId: parsed.data.crmPlanId });
   if (!selection.ok) return NextResponse.json({ error: selection.error }, { status: 400 });

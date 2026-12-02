@@ -15,6 +15,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const id = decodeURIComponent(rawId);
   if (isRemoteWhatsApp()) return proxyJson(businessId, `/conversations/${encodeURIComponent(id)}`);
 
+  await conversationRepository.hydrate(businessId);
   const conversation = conversationRepository.get(businessId, id);
   if (!conversation) {
     return NextResponse.json({ error: "Conversación no encontrada." }, { status: 404 });
@@ -43,6 +44,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     });
   }
 
+  await conversationRepository.hydrate(businessId);
   let conversation = conversationRepository.get(businessId, id);
   if (!conversation) {
     return NextResponse.json({ error: "Conversación no encontrada." }, { status: 404 });

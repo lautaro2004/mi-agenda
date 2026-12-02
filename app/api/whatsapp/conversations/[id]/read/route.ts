@@ -15,6 +15,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
   if (isRemoteWhatsApp()) {
     return proxyJson(businessId, `/conversations/${encodeURIComponent(id)}/read`, { method: "POST" });
   }
+  await conversationRepository.hydrate(businessId);
   const conversation = conversationRepository.markRead(businessId, id);
 
   if (!conversation) {

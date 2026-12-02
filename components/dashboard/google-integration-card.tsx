@@ -75,7 +75,7 @@ export function GoogleIntegrationCard() {
     setBusy(true);
     try {
       await requestJson("/api/integrations/google/disconnect", { method: "POST" });
-      toast.success("Google desconectado. Los emails vuelven a salir por Nexo.");
+      toast.success("Google desconectado. Los emails vuelven a salir por Elio.");
       load();
     } catch {
       toast.error("No pudimos desconectar Google.");
@@ -95,7 +95,7 @@ export function GoogleIntegrationCard() {
           <h3 className="text-base font-semibold text-foreground">Gmail para emails a tus clientes</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Conectá tu cuenta de Google y las confirmaciones y recordatorios salen desde tu propio Gmail. Sin conexión,
-            salen desde Nexo con el nombre de tu negocio y tus clientes te responden a tu email.
+            salen desde Elio con el nombre de tu negocio y tus clientes te responden a tu email.
           </p>
         </div>
         <span
@@ -117,7 +117,7 @@ export function GoogleIntegrationCard() {
       )}
 
       <p className="mt-3 text-xs text-muted-foreground">
-        Permiso que se solicita: <strong>enviar emails en tu nombre</strong>. Nexo no puede leer tu bandeja de entrada ni
+        Permiso que se solicita: <strong>enviar emails en tu nombre</strong>. Elio no puede leer tu bandeja de entrada ni
         tus contactos.
       </p>
 

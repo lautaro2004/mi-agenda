@@ -54,6 +54,7 @@ import { BookingImportantInfo } from "@/components/public-site/booking/booking-i
 import { BookingInquirySection } from "@/components/public-site/booking/booking-inquiry-section";
 import { BookingStickyCta } from "@/components/public-site/booking/booking-sticky-cta";
 import { GallerySection } from "@/components/public-site/gallery-section";
+import { FEATURES } from "@/lib/features";
 import { MenuCallout } from "@/components/public-site/menu-callout";
 import { LeadsHero } from "@/components/public-site/leads/leads-hero";
 import { LeadsBenefitsSection } from "@/components/public-site/leads/leads-benefits-section";
@@ -137,7 +138,8 @@ export default async function PublicSitePage({ params, searchParams }: PageProps
   // "existe" para un visitante cuando está activa Y tiene un PDF real — ver
   // sección 6 de la tarea, nunca mostrar el CTA de una carta a medio
   // configurar.
-  const hasMenu = business.menuEnabled && !!business.menuPdfUrl;
+  // Carta digital oculta en Elio (módulo heredado, ver lib/features.ts); los datos se conservan.
+  const hasMenu = FEATURES.digitalMenu && business.menuEnabled && !!business.menuPdfUrl;
   const bookableServices = services.filter(isBookableService);
   // Chat con IA: lo decide el plan (validado también en la API del chat).
   const showChat = bookableServices.length > 0 && (await canUseWebAiChat(business.id));

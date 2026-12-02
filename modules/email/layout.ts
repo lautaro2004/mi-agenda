@@ -1,4 +1,4 @@
-// Layout común de los emails de Nexo: tablas + estilos inline (los clientes de
+// Layout común de los emails de Elio: tablas + estilos inline (los clientes de
 // correo ignoran <style>/clases), ancho fluido de hasta 600px, legible en
 // móvil. Todo dato variable pasa por escapeHtml() antes de llegar acá.
 
@@ -28,13 +28,13 @@ export function renderEmailLayout(params: { preheader: string; heading: string; 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f7;padding:24px 12px;">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;">
-<tr><td style="background:${BRAND};padding:18px 28px;color:#ffffff;font-size:18px;font-weight:700;letter-spacing:-0.2px;">Nexo</td></tr>
+<tr><td style="background:${BRAND};padding:18px 28px;color:#ffffff;font-size:18px;font-weight:700;letter-spacing:-0.2px;">Elio</td></tr>
 <tr><td style="padding:28px;">
 <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#1f2430;">${escapeHtml(heading)}</h1>
 ${bodyHtml}
 </td></tr>
 <tr><td style="padding:16px 28px 24px;border-top:1px solid #ececf1;font-size:12px;line-height:1.5;color:#7a7f8c;">
-${footerNote ? `${escapeHtml(footerNote)}<br>` : ""}Enviado con Nexo, un producto de Kodexa.
+${footerNote ? `${escapeHtml(footerNote)}<br>` : ""}Enviado con Elio, un producto de Kodexa.
 </td></tr>
 </table>
 </td></tr>

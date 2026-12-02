@@ -10,7 +10,7 @@ const EXCHANGE = [
 
 // Refuerzo corto y contundente del diferencial ya presentado en la sección
 // 4 — acá el objetivo es una sola idea, justo antes de precios: hablar con
-// Nexo ES configurar Nexo.
+// Elio ES configurar Elio.
 export function LandingOnboardingHighlight() {
   return (
     <section className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
@@ -21,11 +21,11 @@ export function LandingOnboardingHighlight() {
               No necesitás pasar horas configurando tu negocio.
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Nexo te pregunta, entiende tus respuestas y transforma esa información en la
+              Elio te pregunta, entiende tus respuestas y transforma esa información en la
               configuración de tu negocio.
             </p>
             <p className="mt-4 text-base font-medium text-foreground">
-              Hablar con Nexo <span className="text-primary">es</span> configurar Nexo.
+              Hablar con Elio <span className="text-primary">es</span> configurar Elio.
             </p>
           </div>
 

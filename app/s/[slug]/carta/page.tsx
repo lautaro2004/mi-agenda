@@ -116,7 +116,7 @@ export default async function MenuPage({ params, searchParams }: PageProps) {
       </main>
 
       <footer className="border-t border-border py-5 text-center text-xs text-muted-foreground">
-        Powered by Nexo
+        Powered by Elio
       </footer>
     </div>
   );

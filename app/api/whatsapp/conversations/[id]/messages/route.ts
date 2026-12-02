@@ -36,6 +36,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     );
   }
 
+  await conversationRepository.hydrate(businessId);
   const conversation = conversationRepository.get(businessId, id);
   return NextResponse.json({ conversation });
 }
